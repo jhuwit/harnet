@@ -1,0 +1,8 @@
+.Rproj.user
+.DS_Store
+.positai
+docs
+__pycache__
+*.pyc
+.Rhistory
+README_cache

@@ -1,0 +1,39 @@
+Package: harnet
+Title: Self-Supervised Human Activity Recognition Features from Accelerometry
+Version: 0.1.0
+Authors@R: 
+    person(given = "John",
+           family = "Muschelli",
+           role = c("aut", "cre"),
+           email = "muschellij2@gmail.com",
+           comment = c(ORCID = "0000-0001-6469-1750"))
+Description: Interfaces the self-supervised 'harnet' models from the
+    'ssl-wearables' repository <https://github.com/OxWearables/ssl-wearables>
+    (Yuan et al. (2024) <doi:10.1038/s41746-024-01062-3>) for wrist-worn
+    accelerometer data.  Reads device files, CSV files or data frames,
+    processes them identically with the 'actipy' Python module, and returns
+    5, 10 or 30 second window features and classifier outputs.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends: R (>= 4.1.0)
+Imports: 
+    assertthat,
+    curl,
+    methods,
+    readr,
+    reticulate (>= 1.42.0),
+    rlang,
+    tools
+Suggests: 
+    callr,
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1
+Language: en-US
+SystemRequirements: Python (>= 3.10) with the 'torch' and 'actipy' modules;
+    Java (>= 8) to read device files with 'actipy'.
+URL: https://github.com/jhuwit/harnet, https://jhuwit.github.io/harnet/
+BugReports: https://github.com/jhuwit/harnet/issues
