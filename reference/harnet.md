@@ -33,7 +33,7 @@ harnet(
   use_temperature = TRUE,
   min_window_fraction = 0.5,
   window_origin = c("start", "start_day", "epoch"),
-  batch_size = 512,
+  batch_size = 128,
   device = NULL,
   return_features = TRUE,
   return_logits = TRUE,
@@ -76,10 +76,13 @@ harnet(
 
 - pass_method:
 
-  how a `data.frame` is given to Python: `"direct"` sends the columns as
-  NumPy arrays, `"csv"` writes a CSV with
-  [`hn_write_csv()`](https://jhuwit.github.io/harnet/reference/hn_rename_data.md).
-  Both give the same results.
+  how a `data.frame` is given to Python: `"direct"` (the default) gives
+  the columns to Python as NumPy arrays that point at R's memory (no
+  copy); `"csv"` writes a temporary CSV with
+  [`hn_write_csv()`](https://jhuwit.github.io/harnet/reference/hn_rename_data.md),
+  which needs more time, disk and some more memory. Both give the same
+  results. Peak memory beyond the `data.frame` is about 110 bytes per
+  sample plus about 0.5 GB (see the README).
 
 - lowpass_hz:
 
@@ -158,7 +161,8 @@ harnet(
 
 - batch_size:
 
-  number of windows per model batch.
+  number of windows per model batch; it bounds the memory used by the
+  model. On a CPU, larger batches were not faster.
 
 - device:
 
@@ -248,18 +252,18 @@ if (harnet_check()) {
 #> Downloading uv...
 #> Done!
 #>                  time                 clock_time valid   logit_0     logit_1
-#> 1 2019-07-22 14:34:45 2019-07-22 14:34:45.890000  TRUE -21.23001 -4.13286924
-#> 2 2019-07-22 14:35:15 2019-07-22 14:35:15.890000  TRUE -15.17425 -8.38029575
-#> 3 2019-07-22 14:35:45 2019-07-22 14:35:45.890000  TRUE -15.60940  1.14485466
-#> 4 2019-07-22 14:36:15 2019-07-22 14:36:15.890000  TRUE -47.13641 -0.93668449
-#> 5 2019-07-22 14:36:45 2019-07-22 14:36:45.890000  TRUE -20.58810  0.05234289
-#> 6 2019-07-22 14:37:15 2019-07-22 14:37:15.890000  TRUE -71.25294  1.67826331
-#>         prob_0    prob_1
-#> 1 3.756678e-08 1.0000000
-#> 2 1.119279e-03 0.9988807
-#> 3 5.293222e-08 0.9999999
-#> 4 8.624109e-21 1.0000000
-#> 5 1.086351e-09 1.0000000
-#> 6 2.120209e-32 1.0000000
+#> 1 2019-07-22 14:34:45 2019-07-22 14:34:45.890000  TRUE  7.865302  6.06202078
+#> 2 2019-07-22 14:35:15 2019-07-22 14:35:15.890000  TRUE  3.516023 -7.81145191
+#> 3 2019-07-22 14:35:45 2019-07-22 14:35:45.890000  TRUE  2.468105 -0.05624489
+#> 4 2019-07-22 14:36:15 2019-07-22 14:36:15.890000  TRUE 29.685827  5.43129492
+#> 5 2019-07-22 14:36:45 2019-07-22 14:36:45.890000  TRUE 10.973021 -9.38027954
+#> 6 2019-07-22 14:37:15 2019-07-22 14:37:15.890000  TRUE 48.935974 11.30844879
+#>      prob_0       prob_1
+#> 1 0.8585479 1.414521e-01
+#> 2 0.9999880 1.203747e-05
+#> 3 0.9258313 7.416867e-02
+#> 4 1.0000000 2.926782e-11
+#> 5 1.0000000 1.447685e-09
+#> 6 1.0000000 4.555892e-17
 # }
 ```

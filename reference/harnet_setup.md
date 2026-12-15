@@ -27,6 +27,6 @@ harnet_versions()
      harnet_versions()
   }
 #>    torch   actipy   pandas    numpy    scipy 
-#> "2.15.0"  "3.8.3"  "3.1.2"  "2.5.5" "1.18.1" 
+#> "2.15.0"  "4.0.0"  "3.1.2"  "2.5.5" "1.18.1" 
 # }
 ```

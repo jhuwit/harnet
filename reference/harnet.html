@@ -72,7 +72,7 @@ self-supervised features (embeddings) and classifier outputs per window.</p>
 <span>  use_temperature <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  min_window_fraction <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  window_origin <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"start"</span>, <span class="st">"start_day"</span>, <span class="st">"epoch"</span><span class="op">)</span>,</span>
-<span>  batch_size <span class="op">=</span> <span class="fl">512</span>,</span>
+<span>  batch_size <span class="op">=</span> <span class="fl">128</span>,</span>
 <span>  device <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  return_features <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  return_logits <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -115,8 +115,11 @@ stamps.</p></dd>
 
 <dt id="arg-pass-method">pass_method<a class="anchor" aria-label="anchor" href="#arg-pass-method"></a></dt>
 <dd><p>how a <code>data.frame</code> is given to Python: <code>"direct"</code>
-sends the columns as NumPy arrays, <code>"csv"</code> writes a CSV with
-<code><a href="hn_rename_data.html">hn_write_csv()</a></code>.  Both give the same results.</p></dd>
+(the default) gives the columns to Python as NumPy arrays that point at
+R's memory (no copy); <code>"csv"</code> writes a temporary CSV with
+<code><a href="hn_rename_data.html">hn_write_csv()</a></code>, which needs more time, disk and some more memory.  Both
+give the same results.  Peak memory beyond the <code>data.frame</code> is about 110
+bytes per sample plus about 0.5 GB (see the README).</p></dd>
 
 
 <dt id="arg-lowpass-hz">lowpass_hz<a class="anchor" aria-label="anchor" href="#arg-lowpass-hz"></a></dt>
@@ -199,7 +202,8 @@ expected samples are wrap-padded; shorter windows are missing.</p></dd>
 
 
 <dt id="arg-batch-size">batch_size<a class="anchor" aria-label="anchor" href="#arg-batch-size"></a></dt>
-<dd><p>number of windows per model batch.</p></dd>
+<dd><p>number of windows per model batch; it bounds the
+memory used by the model.  On a CPU, larger batches were not faster.</p></dd>
 
 
 <dt id="arg-device">device<a class="anchor" aria-label="anchor" href="#arg-device"></a></dt>
@@ -289,19 +293,19 @@ with fine-tuned <code>weights_path</code>, use <code>features</code>, not <code>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading uv...</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Done!</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  time                 clock_time valid   logit_0     logit_1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2019-07-22 14:34:45 2019-07-22 14:34:45.890000  TRUE -21.23001 -4.13286924</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2019-07-22 14:35:15 2019-07-22 14:35:15.890000  TRUE -15.17425 -8.38029575</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2019-07-22 14:35:45 2019-07-22 14:35:45.890000  TRUE -15.60940  1.14485466</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2019-07-22 14:36:15 2019-07-22 14:36:15.890000  TRUE -47.13641 -0.93668449</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2019-07-22 14:36:45 2019-07-22 14:36:45.890000  TRUE -20.58810  0.05234289</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2019-07-22 14:37:15 2019-07-22 14:37:15.890000  TRUE -71.25294  1.67826331</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         prob_0    prob_1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 3.756678e-08 1.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 1.119279e-03 0.9988807</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 5.293222e-08 0.9999999</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 8.624109e-21 1.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 1.086351e-09 1.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2.120209e-32 1.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2019-07-22 14:34:45 2019-07-22 14:34:45.890000  TRUE  7.865302  6.06202078</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2019-07-22 14:35:15 2019-07-22 14:35:15.890000  TRUE  3.516023 -7.81145191</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2019-07-22 14:35:45 2019-07-22 14:35:45.890000  TRUE  2.468105 -0.05624489</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2019-07-22 14:36:15 2019-07-22 14:36:15.890000  TRUE 29.685827  5.43129492</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2019-07-22 14:36:45 2019-07-22 14:36:45.890000  TRUE 10.973021 -9.38027954</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2019-07-22 14:37:15 2019-07-22 14:37:15.890000  TRUE 48.935974 11.30844879</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      prob_0       prob_1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.8585479 1.414521e-01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.9999880 1.203747e-05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.9258313 7.416867e-02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 1.0000000 2.926782e-11</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 1.0000000 1.447685e-09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 1.0000000 4.555892e-17</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
