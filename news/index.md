@@ -1,24 +1,32 @@
 # Changelog
 
-## harnet 0.1.0
+## gaitquality 0.1.0
 
-- Initial version, adapted from the `actinet` R package.
-- [`harnet()`](https://jhuwit.github.io/harnet/reference/harnet.md) runs
-  `harnet5`, `harnet10` or `harnet30` from OxWearables/ssl-wearables
-  (tag `v1.0.0`, as used by `actinet`, `asleep` and `stepcount`) on
-  device files (`.cwa`, `.gt3x`, `.bin`), CSV, pickle or parquet files,
-  or a `data.frame`, and returns window features and classifier outputs.
-- All input types are read without processing and then go through one
-  identical `actipy` pipeline (quality control, low-pass filter, gravity
-  calibration, non-wear detection, resampling to 30 Hz), so a device
-  file, a CSV and a `data.frame` of the same recording give the same
-  results.
-- A `data.frame` can be passed to Python directly as NumPy arrays
-  (`pass_method = "direct"`) or through a CSV (`pass_method = "csv"`);
-  both use the same microsecond clock times.
-- [`hn_load_model()`](https://jhuwit.github.io/harnet/reference/hn_load_model.md),
-  [`hn_download_model()`](https://jhuwit.github.io/harnet/reference/hn_download_model.md)
-  load the models and weights;
-  [`py_harnet()`](https://jhuwit.github.io/harnet/reference/py_harnet.md)
-  runs [`harnet()`](https://jhuwit.github.io/harnet/reference/harnet.md)
-  in a separate R process.
+- Initial version, built from the `harnet` package.
+- [`gaitquality()`](https://jhuwit.github.io/gaitquality/reference/gaitquality.md)
+  runs the ElderNet models of
+  [gait-quality](https://github.com/yonbrand/gait-quality) on device
+  files (`.cwa`, `.gt3x`, `.bin`), CSV, pickle or parquet files, or a
+  `data.frame`: preprocessing, gait detection, walking bouts, per-window
+  gait speed, cadence, stride length, regularity and step count,
+  per-bout signal features, daily physical activity and the person-level
+  gait metrics.
+- `settings = "dlgi"` follows the extraction of
+  [daily-living-gait-aging](https://github.com/yonbrand/daily-living-gait-aging)
+  (Brand et al. 2026, medRxiv) and `settings = "gaitquality"` follows
+  gait-quality’s `pipelines/general.py`. On the gait-quality toy
+  recording both reproduce their upstream outputs (window estimates to
+  float32 precision, all 354 person-level metrics).
+- [`gq_dlgi()`](https://jhuwit.github.io/gaitquality/reference/gq_dlgi.md),
+  [`gq_dlgi_fit()`](https://jhuwit.github.io/gaitquality/reference/gq_dlgi.md)
+  and [`predict()`](https://rdrr.io/r/stats/predict.html) score the five
+  gait facets, the Daily-Living Gait Index and physical activity,
+  relative to a reference cohort; on the NHANES demonstration data they
+  reproduce the scores of `daily-living-gait-aging`.
+- [`gq_download_weights()`](https://jhuwit.github.io/gaitquality/reference/gq_download_weights.md)
+  downloads the ElderNet weights from release `v1.0` of
+  daily-living-gait-aging and checks their MD5 sums;
+  [`gq_load_models()`](https://jhuwit.github.io/gaitquality/reference/gq_load_models.md)
+  loads them strictly (a checkpoint that does not match is an error).
+- Only what prediction needs is installed in Python (`actipy`, `torch`,
+  `numpy`, `pandas`, `scipy`, `diptest`), not the training stack.

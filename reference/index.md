@@ -2,57 +2,63 @@
 
 ## All functions
 
-- [`harnet()`](https://jhuwit.github.io/harnet/reference/harnet.md) :
+- [`gaitquality()`](https://jhuwit.github.io/gaitquality/reference/gaitquality.md)
+  : Estimate Daily-Living Gait from Wrist Accelerometry
 
-  Run a `harnet` Model on Accelerometer Data
-
-- [`have_harnet()`](https://jhuwit.github.io/harnet/reference/harnet_setup.md)
-  [`harnet_check()`](https://jhuwit.github.io/harnet/reference/harnet_setup.md)
-  [`harnet_versions()`](https://jhuwit.github.io/harnet/reference/harnet_setup.md)
+- [`have_gaitquality()`](https://jhuwit.github.io/gaitquality/reference/gaitquality_setup.md)
+  [`gaitquality_check()`](https://jhuwit.github.io/gaitquality/reference/gaitquality_setup.md)
+  [`gaitquality_versions()`](https://jhuwit.github.io/gaitquality/reference/gaitquality_setup.md)
   :
 
-  Check the Python Modules for `harnet`
+  Check the Python Modules for `gaitquality`
 
-- [`hn_download_model()`](https://jhuwit.github.io/harnet/reference/hn_download_model.md)
-  [`hn_model_filename()`](https://jhuwit.github.io/harnet/reference/hn_download_model.md)
+- [`gq_dlgi()`](https://jhuwit.github.io/gaitquality/reference/gq_dlgi.md)
+  [`gq_dlgi_fit()`](https://jhuwit.github.io/gaitquality/reference/gq_dlgi.md)
+  [`predict(`*`<gq_dlgi_fit>`*`)`](https://jhuwit.github.io/gaitquality/reference/gq_dlgi.md)
+  : Daily-Living Gait Index (DLGI) and Gait Facet Scores
+
+- [`gq_download_weights()`](https://jhuwit.github.io/gaitquality/reference/gq_download_weights.md)
+  : Download the ElderNet Weights
+
+- [`gq_facet_metrics()`](https://jhuwit.github.io/gaitquality/reference/gq_facet_metrics.md)
+  : Metrics of the Gait Facets
+
+- [`gq_features()`](https://jhuwit.github.io/gaitquality/reference/gq_features.md)
+  : Person-Level Gait Metrics
+
+- [`gq_load_models()`](https://jhuwit.github.io/gaitquality/reference/gq_load_models.md)
+  : Load the ElderNet Models
+
+- [`gq_map_loadings()`](https://jhuwit.github.io/gaitquality/reference/gq_map_loadings.md)
+  [`gq_dlgi_weights()`](https://jhuwit.github.io/gaitquality/reference/gq_map_loadings.md)
+  : Frozen Weights and Loadings of the DLGI
+
+- [`gq_nhanes_demo()`](https://jhuwit.github.io/gaitquality/reference/gq_nhanes_demo.md)
+  : NHANES Demonstration Features
+
+- [`gq_pipeline()`](https://jhuwit.github.io/gaitquality/reference/gq_pipeline.md)
   :
 
-  Download `harnet` Pretrained Weights
+  Import the `gaitquality` Python Pipeline
 
-- [`hn_features()`](https://jhuwit.github.io/harnet/reference/hn_features.md)
+- [`gq_rename_data()`](https://jhuwit.github.io/gaitquality/reference/gq_rename_data.md)
+  [`gq_write_csv()`](https://jhuwit.github.io/gaitquality/reference/gq_rename_data.md)
   :
 
-  Features as a `data.frame`
+  Rename data for `gaitquality`
 
-- [`hn_hub_repo()`](https://jhuwit.github.io/harnet/reference/hn_hub_repo.md)
-  [`hn_hub_ref()`](https://jhuwit.github.io/harnet/reference/hn_hub_repo.md)
+- [`gq_weight_info()`](https://jhuwit.github.io/gaitquality/reference/gq_weight_info.md)
+  [`gq_weights_dir()`](https://jhuwit.github.io/gaitquality/reference/gq_weight_info.md)
+  : ElderNet Model Weights
+
+- [`py_gaitquality()`](https://jhuwit.github.io/gaitquality/reference/py_gaitquality.md)
   :
 
-  Default `ssl-wearables` Repository and Version
+  Run `gaitquality` in a Separate R Process
 
-- [`hn_load_model()`](https://jhuwit.github.io/harnet/reference/hn_load_model.md)
-  [`hn_model_info()`](https://jhuwit.github.io/harnet/reference/hn_load_model.md)
+- [`py_require_gaitquality()`](https://jhuwit.github.io/gaitquality/reference/py_require_gaitquality.md)
+  [`gaitquality_python_packages()`](https://jhuwit.github.io/gaitquality/reference/py_require_gaitquality.md)
+  [`gaitquality_python_version()`](https://jhuwit.github.io/gaitquality/reference/py_require_gaitquality.md)
   :
 
-  Load a `harnet` Model
-
-- [`hn_pipeline()`](https://jhuwit.github.io/harnet/reference/hn_pipeline.md)
-  :
-
-  Import the `harnet` Python Pipeline
-
-- [`hn_rename_data()`](https://jhuwit.github.io/harnet/reference/hn_rename_data.md)
-  [`hn_write_csv()`](https://jhuwit.github.io/harnet/reference/hn_rename_data.md)
-  :
-
-  Rename data for `harnet`
-
-- [`py_harnet()`](https://jhuwit.github.io/harnet/reference/py_harnet.md)
-  :
-
-  Run `harnet` in a Separate R Process
-
-- [`py_require_harnet()`](https://jhuwit.github.io/harnet/reference/py_require_harnet.md)
-  :
-
-  Command for `py_require` for `harnet`
+  Python Requirements for `gaitquality`
